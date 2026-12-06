@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: #f6f5f2;
+  --paper: #ffffff;
+  --ink: #1d1d1b;
+  --muted: #6b6a66;
+  --line: #e4e2dc;
+  --accent: #2f6f5e;
+  --danger: #b3412e;
+  --todo: #8a8780;
+  --doing: #c28a1d;
+  --done: #2f6f5e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --paper: #1d1d1b;
+    --ink: #ecebe6;
+    --muted: #9c9a93;
+    --line: #34332f;
+    --accent: #5fb39b;
+    --danger: #e0715c;
+    --todo: #9c9a93;
+    --doing: #e0a93f;
+    --done: #5fb39b;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-todo: var(--todo);
+  --color-doing: var(--doing);
+  --color-done: var(--done);
+  --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
