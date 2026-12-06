@@ -10,8 +10,15 @@ globalForMongoose.__mongoose = cache;
 export async function connectDB(): Promise<typeof mongoose> {
   if (cache.conn) return cache.conn;
   if (!cache.promise) {
-    const uri = process.env.MONGODB_URI;
-    if (!uri) throw new Error("MONGODB_URI is not set");
+    const uri = process.env.MONGODB_URI?.trim();
+    if (!uri) {
+      throw new Error(
+        "MONGODB_URI is not set. Enter a connection string in .env.local (see .env.example) and restart the server.",
+      );
+    }
+    if (!/^mongodb(\+srv)?:\/\//.test(uri)) {
+      throw new Error("MONGODB_URI must start with mongodb:// or mongodb+srv:// (check .env.local).");
+    }
     cache.promise = mongoose.connect(uri).catch((err) => {
       cache.promise = null;
       throw err;
