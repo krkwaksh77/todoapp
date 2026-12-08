@@ -65,7 +65,7 @@ export function WeeklyPlanItem({ plan, goals }: { plan: WeeklyPlanDTO; goals: Go
   const goal = goals.find((g) => g.id === plan.goalId);
 
   return (
-    <li className="space-y-2 py-3" data-testid="weekly-plan-item">
+    <li className="space-y-3 py-4" data-testid="weekly-plan-item">
       {editing ? (
         <div className="flex flex-wrap gap-2">
           <input aria-label="계획 제목 수정" className={`${inputCls} flex-1`} value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -77,29 +77,28 @@ export function WeeklyPlanItem({ plan, goals }: { plan: WeeklyPlanDTO; goals: Go
           >
             저장
           </Button>
-          <Button variant="ghost" onClick={() => setEditing(false)}>
+          <Button variant="secondary" onClick={() => setEditing(false)}>
             취소
           </Button>
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link href={`/weekly-plans/${plan.id}`} className="font-medium text-ink hover:underline">
+          <Link href={`/weekly-plans/${plan.id}`} className="text-base font-bold text-primary underline-offset-4 hover:text-primary-deep hover:underline">
             {plan.title}
           </Link>
           <span className="text-xs tabular-nums text-muted">
             {plan.startDate} ~ {plan.endDate}
           </span>
           <span className="text-xs text-muted">{goal ? `목표: ${goal.title}` : "목표 미연결"}</span>
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex flex-wrap items-center gap-2">
             <GoalSelect
               label={`${plan.title} 1년 목표`}
-              className="h-8 max-w-48 text-xs"
+              className="max-w-48 text-sm"
               value={plan.goalId}
               onChange={(goalId) => update.mutate({ goalId })}
             />
             <Button
               variant="ghost"
-              className="h-8"
               onClick={() => {
                 setTitle(plan.title);
                 setStartDate(plan.startDate);
@@ -109,7 +108,7 @@ export function WeeklyPlanItem({ plan, goals }: { plan: WeeklyPlanDTO; goals: Go
             >
               수정
             </Button>
-            <Button variant="danger" className="h-8" disabled={remove.isPending} onClick={() => remove.mutate(undefined)}>
+            <Button variant="danger" disabled={remove.isPending} onClick={() => remove.mutate(undefined)}>
               삭제
             </Button>
           </div>
@@ -171,7 +170,7 @@ export function GoalItem({ goal }: { goal: GoalDTO }) {
   const remove = useInvalidatingMutation(() => api.deleteGoal(goal.id));
 
   return (
-    <li className="space-y-2 py-3" data-testid="goal-item">
+    <li className="space-y-3 py-4" data-testid="goal-item">
       {editing ? (
         <div className="flex flex-wrap gap-2">
           <input aria-label="목표 제목 수정" className={`${inputCls} flex-1`} value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -182,21 +181,20 @@ export function GoalItem({ goal }: { goal: GoalDTO }) {
           >
             저장
           </Button>
-          <Button variant="ghost" onClick={() => setEditing(false)}>
+          <Button variant="secondary" onClick={() => setEditing(false)}>
             취소
           </Button>
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link href={`/goals/${goal.id}`} className="font-medium text-ink hover:underline">
+          <Link href={`/goals/${goal.id}`} className="text-base font-bold text-primary underline-offset-4 hover:text-primary-deep hover:underline">
             {goal.title}
           </Link>
           <span className="text-xs tabular-nums text-muted">{goal.year}년</span>
           <span className="text-xs text-muted">주간 계획 {goal.progress.weeklyPlanCount}개</span>
-          <div className="ml-auto flex gap-1">
+          <div className="ml-auto flex gap-2">
             <Button
               variant="ghost"
-              className="h-8"
               onClick={() => {
                 setTitle(goal.title);
                 setYear(goal.year);
@@ -205,7 +203,7 @@ export function GoalItem({ goal }: { goal: GoalDTO }) {
             >
               수정
             </Button>
-            <Button variant="danger" className="h-8" disabled={remove.isPending} onClick={() => remove.mutate(undefined)}>
+            <Button variant="danger" disabled={remove.isPending} onClick={() => remove.mutate(undefined)}>
               삭제
             </Button>
           </div>

@@ -26,7 +26,7 @@ function CurrentNav() {
 
 function NavLinks({ pathname }: { pathname: string | null }) {
   return (
-    <nav aria-label="주 메뉴" className="flex gap-1">
+    <nav aria-label="주 메뉴" className="flex flex-wrap gap-2">
       {LINKS.map(({ href, label }) => {
         const active = pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
         return (
@@ -34,8 +34,8 @@ function NavLinks({ pathname }: { pathname: string | null }) {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-              active ? "bg-ink text-paper" : "text-muted hover:bg-line/60 hover:text-ink"
+            className={`inline-flex min-h-11 items-center rounded-pill px-4 text-sm font-bold transition-colors duration-200 ease-out ${
+              active ? "bg-ink-deep text-canvas" : "border border-hairline bg-canvas text-ink hover:bg-surface"
             }`}
           >
             {label}

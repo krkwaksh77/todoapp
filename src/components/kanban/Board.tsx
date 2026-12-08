@@ -67,14 +67,14 @@ function Column({
       ref={setNodeRef}
       aria-label={`${STATUS_LABEL[status]} 컬럼`}
       data-testid={`column-${status}`}
-      className={`flex min-h-64 flex-col rounded-xl border bg-paper p-3 transition-colors ${
-        isOver ? "border-accent bg-accent/5" : "border-line"
+      className={`flex min-h-64 flex-col rounded-panel border-2 bg-surface p-4 transition-colors duration-200 ease-out ${
+        isOver ? "border-primary bg-primary-soft/15" : "border-transparent"
       }`}
     >
-      <h2 className="mb-3 flex items-center gap-2 px-1 text-sm font-semibold text-ink">
-        <span className={`size-2 rounded-full ${DOT[status]}`} aria-hidden />
+      <h2 className="mb-4 flex items-center gap-2 px-1 text-base font-bold text-ink-deep">
+        <span className={`size-2.5 rounded-full ${DOT[status]}`} aria-hidden />
         {STATUS_LABEL[status]}
-        <span className="ml-auto text-xs font-normal tabular-nums text-muted">{todos.length}</span>
+        <span className="ml-auto rounded-pill bg-canvas px-2.5 py-0.5 text-sm font-bold tabular-nums text-charcoal">{todos.length}</span>
       </h2>
       <ul className="flex flex-1 flex-col gap-2">
         {todos.map((t) => (
@@ -101,12 +101,12 @@ function Card({ todo, planTitle }: { todo: TodoDTO; planTitle?: string }) {
       {...attributes}
       aria-label={`${todo.title}, ${STATUS_LABEL[todo.status]}`}
       data-testid="kanban-card"
-      className={`cursor-grab touch-none rounded-lg border border-line bg-bg px-3 py-2.5 shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-accent/50 active:cursor-grabbing ${
-        isDragging ? "relative z-20 opacity-90 shadow-lg" : ""
+      className={`cursor-grab touch-none rounded-tile border border-line bg-canvas px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-primary active:cursor-grabbing ${
+        isDragging ? "relative z-20 opacity-95 shadow-raised" : ""
       }`}
     >
-      <p className={`text-sm ${todo.status === "done" ? "text-muted line-through" : "text-ink"}`}>{todo.title}</p>
-      <p className="mt-1 flex items-center gap-2 text-xs text-muted">
+      <p className={`text-base ${todo.status === "done" ? "text-muted line-through" : "text-ink"}`}>{todo.title}</p>
+      <p className="mt-1 flex items-center gap-2 text-sm text-muted">
         <span className="tabular-nums">{todo.date}</span>
         <span className="truncate">{planTitle ?? "미연결"}</span>
       </p>

@@ -21,7 +21,7 @@ export function TodoRow({ todo }: { todo: TodoDTO }) {
   }
 
   return (
-    <li className="space-y-2 py-2.5" data-testid="todo-row">
+    <li className="space-y-2 py-4" data-testid="todo-row">
       <div className="flex flex-wrap items-center gap-2">
         {editing ? (
           <>
@@ -30,17 +30,17 @@ export function TodoRow({ todo }: { todo: TodoDTO }) {
             <Button onClick={save} disabled={!title.trim() || update.isPending}>
               저장
             </Button>
-            <Button variant="ghost" onClick={() => setEditing(false)}>
+            <Button variant="secondary" onClick={() => setEditing(false)}>
               취소
             </Button>
           </>
         ) : (
           <>
-            <span className={`flex-1 text-sm ${todo.status === "done" ? "text-muted line-through" : "text-ink"}`}>{todo.title}</span>
-            <span className="text-xs tabular-nums text-muted">{todo.date}</span>
+            <span className={`flex-1 text-base ${todo.status === "done" ? "text-muted line-through" : "text-ink"}`}>{todo.title}</span>
+            <span className="text-sm tabular-nums text-muted">{todo.date}</span>
             <select
               aria-label={`${todo.title} 상태`}
-              className={`${inputCls} h-8 text-xs`}
+              className={`${inputCls} text-sm`}
               value={todo.status}
               onChange={(e) => update.mutate({ status: e.target.value as TodoStatus })}
             >
@@ -52,13 +52,12 @@ export function TodoRow({ todo }: { todo: TodoDTO }) {
             </select>
             <PlanSelect
               label={`${todo.title} 주간 계획`}
-              className="h-8 max-w-52 text-xs"
+              className="max-w-64 text-sm"
               value={todo.weeklyPlanId}
               onChange={(weeklyPlanId) => update.mutate({ weeklyPlanId })}
             />
             <Button
               variant="ghost"
-              className="h-8"
               onClick={() => {
                 setTitle(todo.title);
                 setDate(todo.date);
@@ -67,7 +66,7 @@ export function TodoRow({ todo }: { todo: TodoDTO }) {
             >
               수정
             </Button>
-            <Button variant="danger" className="h-8" onClick={() => remove.mutate(undefined)} disabled={remove.isPending}>
+            <Button variant="danger" onClick={() => remove.mutate(undefined)} disabled={remove.isPending}>
               삭제
             </Button>
           </>
