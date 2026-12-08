@@ -1,15 +1,16 @@
 import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
+import { ORIGIN_HEADER } from "./fake-github";
 
 // Each test works in its own date range so tests don't see each other's todos.
 
 async function createPlan(request: APIRequestContext, data: { title: string; startDate: string; endDate: string }) {
-  const res = await request.post("/api/weekly-plans", { data });
+  const res = await request.post("/api/weekly-plans", { data, headers: ORIGIN_HEADER });
   expect(res.status()).toBe(201);
   return (await res.json()) as { id: string };
 }
 
 async function createTodo(request: APIRequestContext, data: { title: string; date: string; weeklyPlanId?: string }) {
-  const res = await request.post("/api/todos", { data });
+  const res = await request.post("/api/todos", { data, headers: ORIGIN_HEADER });
   expect(res.status()).toBe(201);
   return (await res.json()) as { id: string };
 }

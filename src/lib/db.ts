@@ -1,6 +1,8 @@
 import mongoose from "mongoose";
 
-type Cache = { conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null };
+const DEFAULT_DB_NAME = "todoapp";
+
+type Cache ={ conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null };
 
 const globalForMongoose = globalThis as unknown as { __mongoose?: Cache };
 const cache: Cache = globalForMongoose.__mongoose ?? { conn: null, promise: null };
@@ -19,7 +21,9 @@ export async function connectDB(): Promise<typeof mongoose> {
     if (!/^mongodb(\+srv)?:\/\//.test(uri)) {
       throw new Error("MONGODB_URI must start with mongodb:// or mongodb+srv:// (check .env.local).");
     }
-    cache.promise = mongoose.connect(uri).catch((err) => {
+    // Atlas connection strings often end at "/" with no database name; use "todoapp" then.
+    const hasDbName = /^mongodb(\+srv)?:\/\/[^/]+\/[^/?]+/.test(uri);
+    cache.promise = mongoose.connect(uri, hasDbName ? undefined : { dbName: DEFAULT_DB_NAME }).catch((err) => {
       cache.promise = null;
       throw err;
     });

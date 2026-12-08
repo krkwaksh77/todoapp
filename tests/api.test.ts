@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import type { Types } from "mongoose";
 import * as todos from "@/app/api/todos/route";
 import * as todo from "@/app/api/todos/[id]/route";
 import * as plans from "@/app/api/weekly-plans/route";
@@ -6,9 +7,16 @@ import * as plan from "@/app/api/weekly-plans/[id]/route";
 import * as goals from "@/app/api/goals/route";
 import * as goal from "@/app/api/goals/[id]/route";
 import { Todo } from "@/models/Todo";
-import { call } from "./helpers";
+import { asUser, authHeaders, call, loginAs, setDefaultCookie } from "./helpers";
 
 const MISSING_ID = "64b000000000000000000000";
+
+let ctxUser: Types.ObjectId;
+beforeEach(async () => {
+  const u = await loginAs("tester", 1);
+  setDefaultCookie(u.cookie);
+  ctxUser = u.userId;
+});
 
 async function createGoal(title = "Ship app", year = 2026) {
   return (await call(goals.POST, { method: "POST", body: { title, year } })).json;
@@ -43,7 +51,7 @@ describe("todos API", () => {
       const res = await call(todos.POST, { method: "POST", body });
       expect(res.status).toBe(400);
     }
-    expect(await Todo.countDocuments()).toBe(0);
+    expect(await asUser(ctxUser, () => Todo.countDocuments())).toBe(0);
   });
 
   it("filters by date, range, plan, status and unlinked", async () => {
@@ -237,7 +245,7 @@ describe("weekly plans & goals", () => {
   });
 
   it("rejects malformed JSON bodies", async () => {
-    const req = new Request("http://test/api/todos", { method: "POST", body: "{not json" });
+    const req = new Request("http://test/api/todos", { method: "POST", headers: authHeaders(), body: "{not json" });
     expect((await todos.POST(req, undefined as never)).status).toBe(400);
   });
 });

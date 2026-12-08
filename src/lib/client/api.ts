@@ -19,6 +19,12 @@ async function request<T>(path: string, init?: RequestInit & { json?: unknown })
     headers: init?.json === undefined ? init?.headers : { "content-type": "application/json" },
     body: init?.json === undefined ? init?.body : JSON.stringify(init.json),
   });
+  if (res.status === 401 && location.pathname !== "/login") {
+    // Session missing or expired: go to login and come back here afterwards (never from /login itself).
+    // A full page load (not router.push) is intended: request() is outside React and drops cached user data.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    location.assign(`/login?next=${encodeURIComponent(location.pathname + location.search)}`);
+  }
   if (res.status === 204) return undefined as T;
   const data = await res.json().catch(() => null);
   if (!res.ok) throw new Error(data?.error ?? `요청 실패 (${res.status})`);
@@ -32,7 +38,18 @@ function qs(params: Record<string, string | number | boolean | undefined>): stri
   return s ? `?${s}` : "";
 }
 
+export type MeDTO = { username: string; avatar_url: string };
+
+/** Current user, or null when not logged in. Never redirects (safe to call on /login). */
+async function me(): Promise<MeDTO | null> {
+  const res = await fetch("/api/me");
+  if (res.status === 401) return null;
+  if (!res.ok) throw new Error(`요청 실패 (${res.status})`);
+  return (await res.json()) as MeDTO;
+}
+
 export const api = {
+  me,
   listTodos: (f: TodoFilter = {}) => request<TodoDTO[]>(`/api/todos${qs(f)}`),
   createTodo: (body: { title: string; date: string; weeklyPlanId: string | null }) =>
     request<TodoDTO>("/api/todos", { method: "POST", json: body }),
