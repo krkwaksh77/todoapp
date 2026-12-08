@@ -30,7 +30,7 @@ export function BoardPage() {
     <>
       <PageHeader title="칸반 보드">
         <div className="flex flex-wrap items-center gap-2">
-          <div role="radiogroup" aria-label="기간 필터" className="flex rounded-md border border-line bg-paper p-0.5">
+          <div role="radiogroup" aria-label="기간 필터" className="flex gap-2">
             {PERIODS.map((p) => (
               <button
                 key={p.value}
@@ -38,8 +38,8 @@ export function BoardPage() {
                 role="radio"
                 aria-checked={period === p.value}
                 onClick={() => setPeriod(p.value)}
-                className={`rounded px-3 py-1 text-sm font-medium transition-colors ${
-                  period === p.value ? "bg-ink text-paper" : "text-muted hover:text-ink"
+                className={`inline-flex min-h-11 items-center rounded-pill px-4 text-sm font-bold transition-colors duration-200 ease-out ${
+                  period === p.value ? "bg-ink-deep text-canvas" : "border border-hairline bg-canvas text-ink hover:bg-surface"
                 }`}
               >
                 {p.label}
@@ -66,7 +66,7 @@ export function BoardPage() {
         {range.from === range.to ? range.from : `${range.from} ~ ${range.to}`}
       </p>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_17rem]">
+      <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-4">
           <Section title="새 할 일">
             <TodoForm key={anchor} defaultDate={anchor || today()} />
@@ -76,17 +76,17 @@ export function BoardPage() {
         </div>
 
         <aside>
-          <Section title="주간 진행률">
+          <Section title="주간 진행률" soft>
             {visiblePlans.length === 0 ? (
               <p className="text-sm text-muted">이 기간에 해당하는 주간 계획이 없습니다.</p>
             ) : (
               <ul className="space-y-4">
                 {visiblePlans.map((p) => (
                   <li key={p.id} data-testid="plan-progress">
-                    <Link href={`/weekly-plans/${p.id}`} className="text-sm font-medium text-ink hover:underline">
+                    <Link href={`/weekly-plans/${p.id}`} className="text-base font-bold text-primary underline-offset-4 hover:text-primary-deep hover:underline">
                       {p.title}
                     </Link>
-                    <p className="mb-1.5 text-xs text-muted">
+                    <p className="mb-2 text-sm text-muted">
                       {p.progress.done}/{p.progress.total} 완료
                     </p>
                     <ProgressBar percent={p.progress.percent} label={`${p.title} 진행률`} />

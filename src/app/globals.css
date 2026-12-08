@@ -1,50 +1,110 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. Source values come from DESIGN-meta.md; names are neutral on purpose.
+ * Light only: the reference defines no dark-mode token set (see "Known Gaps"), so the
+ * previous prefers-color-scheme override was removed rather than invented.
+ */
 :root {
-  color-scheme: light dark;
-  --bg: #f6f5f2;
-  --paper: #ffffff;
-  --ink: #1d1d1b;
-  --muted: #6b6a66;
-  --line: #e4e2dc;
-  --accent: #2f6f5e;
-  --danger: #b3412e;
-  --todo: #8a8780;
-  --doing: #c28a1d;
-  --done: #2f6f5e;
-}
+  color-scheme: light;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141413;
-    --paper: #1d1d1b;
-    --ink: #ecebe6;
-    --muted: #9c9a93;
-    --line: #34332f;
-    --accent: #5fb39b;
-    --danger: #e0715c;
-    --todo: #9c9a93;
-    --doing: #e0a93f;
-    --done: #5fb39b;
-  }
+  /* brand / action */
+  --primary: #0064e0;
+  --primary-deep: #0457cb;
+  --primary-soft: #0091ff;
+  --on-primary: #ffffff;
+  --ink-button: #000000;
+
+  /* surfaces */
+  --canvas: #ffffff;
+  --surface-soft: #f1f4f7;
+  --hairline: #ced0d4;
+  --hairline-soft: #dee3e9;
+  --disabled: #bcc0c4;
+
+  /* text */
+  --ink-deep: #0a1317;
+  --ink: #1c1e21;
+  --charcoal: #444950;
+  --steel: #5d6c7b;
+  --stone: #8595a4;
+
+  /* semantic */
+  --success: #31a24c;
+  --attention: #f2a918;
+  --warning: #f7b928;
+  --critical: #e41e3f;
+  --critical-strong: #f0284a;
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-paper: var(--paper);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-ink-button: var(--ink-button);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface-soft);
+  --color-hairline: var(--hairline);
+  --color-disabled: var(--disabled);
+  --color-ink-deep: var(--ink-deep);
+  --color-charcoal: var(--charcoal);
+  --color-stone: var(--stone);
+  --color-success: var(--success);
+  --color-attention: var(--attention);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+  --color-critical-strong: var(--critical-strong);
+
+  /* existing semantic names, re-pointed at the tokens above so every component cascades */
+  --color-bg: var(--canvas);
+  --color-paper: var(--canvas);
   --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-danger: var(--danger);
-  --color-todo: var(--todo);
-  --color-doing: var(--doing);
-  --color-done: var(--done);
+  --color-muted: var(--steel);
+  --color-line: var(--hairline-soft);
+  --color-accent: var(--primary);
+  --color-danger: var(--critical);
+  --color-todo: var(--stone);
+  --color-doing: var(--attention);
+  --color-done: var(--success);
+
   --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: var(--font-geist-mono);
+
+  /* radius scale: field 8 / tile 16 / panel 24 / feature 32 / pill 100 */
+  --radius-field: 8px;
+  --radius-tile: 16px;
+  --radius-panel: 24px;
+  --radius-feature: 32px;
+  --radius-pill: 100px;
+
+  /* elevation level 2 (sticky / overlay panels only); everything else stays flat */
+  --shadow-raised: 0 1px 4px 0 rgba(20, 22, 26, 0.3);
 }
 
-body {
-  background: var(--bg);
-  color: var(--ink);
+@theme {
+  /* Korean copy must stay >= 14px, so the 12px caption step is lifted to the body-sm size. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.43;
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: -0.01em; /* about -0.16px at 16px, -0.14px at 14px */
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0.01ms !important;
+    }
+  }
 }

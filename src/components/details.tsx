@@ -15,7 +15,7 @@ export function WeeklyPlanDetail() {
 
   return (
     <>
-      <Link href="/weekly-plans" className="text-sm text-muted hover:text-ink">
+      <Link href="/weekly-plans" className="text-sm font-bold text-primary underline-offset-4 hover:text-primary-deep hover:underline">
         ← 주간 계획
       </Link>
       <PageHeader title={plan.title}>
@@ -46,7 +46,7 @@ export function GoalDetail() {
 
   return (
     <>
-      <Link href="/goals" className="text-sm text-muted hover:text-ink">
+      <Link href="/goals" className="text-sm font-bold text-primary underline-offset-4 hover:text-primary-deep hover:underline">
         ← 1년 목표
       </Link>
       <PageHeader title={goal.title}>
@@ -60,9 +60,9 @@ export function GoalDetail() {
           {goal.weeklyPlans.length ? (
             <ul className="divide-y divide-line">
               {goal.weeklyPlans.map((p) => (
-                <li key={p.id} className="space-y-1.5 py-3" data-testid="goal-plan">
+                <li key={p.id} className="space-y-2 py-4" data-testid="goal-plan">
                   <div className="flex items-center gap-3">
-                    <Link href={`/weekly-plans/${p.id}`} className="font-medium text-ink hover:underline">
+                    <Link href={`/weekly-plans/${p.id}`} className="text-base font-bold text-primary underline-offset-4 hover:text-primary-deep hover:underline">
                       {p.title}
                     </Link>
                     <span className="text-xs tabular-nums text-muted">
